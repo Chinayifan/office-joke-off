@@ -11,6 +11,10 @@ JOKE = (
     "performance review and I have a one-on-one scheduled with a fern."
 )
 
+# The gate requires exactly one sentence: a single terminal punctuation
+# mark, with no other sentence-ending mark inside the line.
+TERMINATORS = (".", "!", "?")
+
 
 def build_entry() -> str:
     """The joke, as a single sentence.
@@ -22,6 +26,10 @@ def build_entry() -> str:
         raise ValueError("joke must be 1 to 199 characters")
     if "\n" in JOKE or JOKE != JOKE.strip():
         raise ValueError("joke must be a single line with no surrounding whitespace")
+    if sum(JOKE.count(t) for t in TERMINATORS) != 1:
+        raise ValueError("joke must be exactly one sentence")
+    if not JOKE.endswith(TERMINATORS):
+        raise ValueError("joke must end with sentence punctuation")
     return JOKE + "\n"
 
 
